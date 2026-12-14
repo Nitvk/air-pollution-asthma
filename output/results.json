@@ -1,0 +1,451 @@
+{
+  "n_counties": 2865,
+  "n_states": 46,
+  "pm_counties": 3059,
+  "places_counties": 2956,
+  "population": 311083169,
+  "describe": {
+    "pm25": {
+      "count": 2865.0,
+      "mean": 7.48,
+      "std": 1.35,
+      "min": 3.99,
+      "25%": 6.58,
+      "50%": 7.59,
+      "75%": 8.54,
+      "max": 15.58
+    },
+    "bad_days": {
+      "count": 2865.0,
+      "mean": 0.7,
+      "std": 1.91,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.2,
+      "75%": 0.6,
+      "max": 25.2
+    },
+    "asthma": {
+      "count": 2865.0,
+      "mean": 10.72,
+      "std": 0.9,
+      "min": 7.9,
+      "25%": 10.1,
+      "50%": 10.7,
+      "75%": 11.3,
+      "max": 15.1
+    },
+    "copd": {
+      "count": 2865.0,
+      "mean": 7.0,
+      "std": 1.53,
+      "min": 3.2,
+      "25%": 5.9,
+      "50%": 6.8,
+      "75%": 8.0,
+      "max": 14.3
+    },
+    "smoking": {
+      "count": 2865.0,
+      "mean": 16.33,
+      "std": 3.46,
+      "min": 6.5,
+      "25%": 14.1,
+      "50%": 16.1,
+      "75%": 18.4,
+      "max": 37.9
+    },
+    "obesity": {
+      "count": 2865.0,
+      "mean": 37.72,
+      "std": 4.7,
+      "min": 17.1,
+      "25%": 35.2,
+      "50%": 38.3,
+      "75%": 40.6,
+      "max": 54.0
+    }
+  },
+  "share_any_bad": 0.578,
+  "corr_pm25_asthma": {
+    "pearson_r": -0.053,
+    "p": 0.004264717475311269,
+    "spearman": -0.002,
+    "p_s": 0.9168950265765916
+  },
+  "corr_pm25_copd": {
+    "pearson_r": 0.167,
+    "p": 1.948593509929228e-19,
+    "spearman": 0.218,
+    "p_s": 3.706157253602085e-32
+  },
+  "corr_bad_days_asthma": {
+    "pearson_r": 0.019,
+    "p": 0.2988739609523331,
+    "spearman": -0.066,
+    "p_s": 0.0004340658876612058
+  },
+  "corr_bad_days_copd": {
+    "pearson_r": -0.185,
+    "p": 1.5642166150802142e-23,
+    "spearman": -0.306,
+    "p_s": 5.141954659785901e-63
+  },
+  "corr_smoking_asthma": 0.528,
+  "corr_smoking_pm25": 0.099,
+  "corr_obesity_asthma": 0.274,
+  "corr_obesity_pm25": 0.226,
+  "models": {
+    "m1_pm": {
+      "formula": "asthma ~ pm25",
+      "term": "pm25",
+      "coef": -0.0355,
+      "ci": [
+        -0.1448,
+        0.0739
+      ],
+      "p": 0.524861705929931,
+      "r2": 0.003,
+      "n": 2865,
+      "smoking": NaN,
+      "obesity": NaN
+    },
+    "m2_pm_adj": {
+      "formula": "asthma ~ pm25 + smoking + obesity",
+      "term": "pm25",
+      "coef": -0.05,
+      "ci": [
+        -0.1554,
+        0.0554
+      ],
+      "p": 0.35254749194502877,
+      "r2": 0.308,
+      "n": 2865,
+      "smoking": 0.1773,
+      "obesity": -0.0388
+    },
+    "m3_pm_state": {
+      "formula": "asthma ~ pm25 + smoking + obesity + C(stateabbr)",
+      "term": "pm25",
+      "coef": 0.0358,
+      "ci": [
+        -0.0119,
+        0.0835
+      ],
+      "p": 0.141647142713116,
+      "r2": 0.835,
+      "n": 2865,
+      "smoking": 0.1647,
+      "obesity": 0.0168
+    },
+    "m4_bad_adj": {
+      "formula": "asthma ~ bad_days + smoking + obesity",
+      "term": "bad_days",
+      "coef": 0.0466,
+      "ci": [
+        -0.0458,
+        0.139
+      ],
+      "p": 0.3231753752636852,
+      "r2": 0.312,
+      "n": 2865,
+      "smoking": 0.1803,
+      "obesity": -0.0388
+    },
+    "m5_bad_state": {
+      "formula": "asthma ~ bad_days + smoking + obesity + C(stateabbr)",
+      "term": "bad_days",
+      "coef": 0.0158,
+      "ci": [
+        0.0029,
+        0.0287
+      ],
+      "p": 0.016667981439849777,
+      "r2": 0.834,
+      "n": 2865,
+      "smoking": 0.1618,
+      "obesity": 0.0179
+    },
+    "c1_copd_adj": {
+      "formula": "copd ~ pm25 + smoking + obesity",
+      "term": "pm25",
+      "coef": 0.0944,
+      "ci": [
+        0.0109,
+        0.178
+      ],
+      "p": 0.0268007572528062,
+      "r2": 0.902,
+      "n": 2865,
+      "smoking": 0.4345,
+      "obesity": -0.0192
+    },
+    "c2_copd_state": {
+      "formula": "copd ~ pm25 + smoking + obesity + C(stateabbr)",
+      "term": "pm25",
+      "coef": 0.0042,
+      "ci": [
+        -0.0116,
+        0.02
+      ],
+      "p": 0.6004626715186769,
+      "r2": 0.976,
+      "n": 2865,
+      "smoking": 0.427,
+      "obesity": -0.0023
+    }
+  },
+  "models_wls": {
+    "m1_pm": {
+      "formula": "asthma ~ pm25",
+      "term": "pm25",
+      "coef": -0.2079,
+      "ci": [
+        -0.3121,
+        -0.1037
+      ],
+      "p": 9.196640588132166e-05,
+      "n": 2865
+    },
+    "m2_pm_adj": {
+      "formula": "asthma ~ pm25 + smoking + obesity",
+      "term": "pm25",
+      "coef": -0.1662,
+      "ci": [
+        -0.2667,
+        -0.0658
+      ],
+      "p": 0.0011816840534997664,
+      "n": 2865
+    },
+    "m3_pm_state": {
+      "formula": "asthma ~ pm25 + smoking + obesity + C(stateabbr)",
+      "term": "pm25",
+      "coef": -0.0138,
+      "ci": [
+        -0.0688,
+        0.0412
+      ],
+      "p": 0.6232770115521388,
+      "n": 2865
+    },
+    "m4_bad_adj": {
+      "formula": "asthma ~ bad_days + smoking + obesity",
+      "term": "bad_days",
+      "coef": 0.0045,
+      "ci": [
+        -0.0747,
+        0.0836
+      ],
+      "p": 0.911536595847868,
+      "n": 2865
+    },
+    "m5_bad_state": {
+      "formula": "asthma ~ bad_days + smoking + obesity + C(stateabbr)",
+      "term": "bad_days",
+      "coef": 0.0156,
+      "ci": [
+        0.0072,
+        0.0241
+      ],
+      "p": 0.0002824864454229986,
+      "n": 2865
+    },
+    "c1_copd_adj": {
+      "formula": "copd ~ pm25 + smoking + obesity",
+      "term": "pm25",
+      "coef": -0.0275,
+      "ci": [
+        -0.0834,
+        0.0284
+      ],
+      "p": 0.3353438977771843,
+      "n": 2865
+    },
+    "c2_copd_state": {
+      "formula": "copd ~ pm25 + smoking + obesity + C(stateabbr)",
+      "term": "pm25",
+      "coef": -0.0031,
+      "ci": [
+        -0.0339,
+        0.0276
+      ],
+      "p": 0.8425653096400634,
+      "n": 2865
+    }
+  },
+  "quintiles": [
+    {
+      "pm_q": "Q1 (cleanest)",
+      "pm_lo": 3.994,
+      "pm_hi": 6.309,
+      "pm_mid": 5.547,
+      "n": 573,
+      "asthma": 10.814,
+      "asthma_sd": 1.038,
+      "smoking": 15.393,
+      "obesity": 35.417,
+      "asthma_ci": 0.085,
+      "asthma_adj": 10.883,
+      "asthma_adj_ci": 0.068
+    },
+    {
+      "pm_q": "Q2",
+      "pm_lo": 6.313,
+      "pm_hi": 7.187,
+      "pm_mid": 6.81,
+      "n": 573,
+      "asthma": 10.66,
+      "asthma_sd": 0.951,
+      "smoking": 16.034,
+      "obesity": 37.628,
+      "asthma_ci": 0.078,
+      "asthma_adj": 10.709,
+      "asthma_adj_ci": 0.067
+    },
+    {
+      "pm_q": "Q3",
+      "pm_lo": 7.187,
+      "pm_hi": 8.044,
+      "pm_mid": 7.587,
+      "n": 573,
+      "asthma": 10.676,
+      "asthma_sd": 0.861,
+      "smoking": 16.681,
+      "obesity": 37.961,
+      "asthma_ci": 0.07,
+      "asthma_adj": 10.624,
+      "asthma_adj_ci": 0.057
+    },
+    {
+      "pm_q": "Q4",
+      "pm_lo": 8.044,
+      "pm_hi": 8.665,
+      "pm_mid": 8.401,
+      "n": 573,
+      "asthma": 10.742,
+      "asthma_sd": 0.759,
+      "smoking": 17.335,
+      "obesity": 39.218,
+      "asthma_ci": 0.062,
+      "asthma_adj": 10.626,
+      "asthma_adj_ci": 0.054
+    },
+    {
+      "pm_q": "Q5 (most polluted)",
+      "pm_lo": 8.665,
+      "pm_hi": 15.585,
+      "pm_mid": 8.966,
+      "n": 573,
+      "asthma": 10.703,
+      "asthma_sd": 0.863,
+      "smoking": 16.214,
+      "obesity": 38.366,
+      "asthma_ci": 0.071,
+      "asthma_adj": 10.752,
+      "asthma_adj_ci": 0.058
+    }
+  ],
+  "top_pm": [
+    {
+      "locationname": "Tulare",
+      "stateabbr": "CA",
+      "pm25": 15.58,
+      "asthma": 10.0
+    },
+    {
+      "locationname": "Kings",
+      "stateabbr": "CA",
+      "pm25": 14.64,
+      "asthma": 9.7
+    },
+    {
+      "locationname": "Fresno",
+      "stateabbr": "CA",
+      "pm25": 14.23,
+      "asthma": 9.8
+    },
+    {
+      "locationname": "Kern",
+      "stateabbr": "CA",
+      "pm25": 12.68,
+      "asthma": 10.3
+    },
+    {
+      "locationname": "Stanislaus",
+      "stateabbr": "CA",
+      "pm25": 12.58,
+      "asthma": 10.0
+    }
+  ],
+  "top_bad": [
+    {
+      "locationname": "Kings",
+      "stateabbr": "CA",
+      "bad_days": 25.2,
+      "pm25": 14.64,
+      "asthma": 9.7
+    },
+    {
+      "locationname": "Tulare",
+      "stateabbr": "CA",
+      "bad_days": 24.6,
+      "pm25": 15.58,
+      "asthma": 10.0
+    },
+    {
+      "locationname": "Fresno",
+      "stateabbr": "CA",
+      "bad_days": 20.0,
+      "pm25": 14.23,
+      "asthma": 9.8
+    },
+    {
+      "locationname": "Siskiyou",
+      "stateabbr": "CA",
+      "bad_days": 17.0,
+      "pm25": 9.48,
+      "asthma": 11.2
+    },
+    {
+      "locationname": "Madera",
+      "stateabbr": "CA",
+      "bad_days": 16.2,
+      "pm25": 12.36,
+      "asthma": 10.4
+    }
+  ],
+  "yearly": [
+    {
+      "year": "2018",
+      "counties": 3107,
+      "mean_pm": 7.766,
+      "county_bad_days": 1764.0
+    },
+    {
+      "year": "2019",
+      "counties": 3107,
+      "mean_pm": 7.303,
+      "county_bad_days": 174.0
+    },
+    {
+      "year": "2020",
+      "counties": 3059,
+      "mean_pm": 7.395,
+      "county_bad_days": 3455.0
+    },
+    {
+      "year": "2021",
+      "counties": 3059,
+      "mean_pm": 7.819,
+      "county_bad_days": 4155.0
+    },
+    {
+      "year": "2022",
+      "counties": 3059,
+      "mean_pm": 7.257,
+      "county_bad_days": 776.0
+    }
+  ],
+  "state_corr": -0.195
+}
